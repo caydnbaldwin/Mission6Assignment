@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "The Joel Hilton Film Collection";
+}
+
+<div class="container py-4">
+    <div class="row align-items-center g-4">
+        <div class="col-md-6">
+            <h1 class="display-5">The Joel Hilton Film Collection</h1>
+            <p class="lead">Explore the collection and add your favorite films.</p>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" asp-action="MovieForm">Add a Movie</a>
+                <a class="btn btn-outline-secondary" asp-action="GetToKnowJoel">Get To Know Joel</a>
+            </div>
+        </div>
+        <div class="col-md-6 text-center">
+            <img class="img-fluid rounded shadow" src="~/img/JoelHiltonHeadshot.jpg" alt="Joel Hilton headshot" />
+        </div>
+    </div>
+</div>

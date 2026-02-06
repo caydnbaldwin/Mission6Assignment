@@ -1,0 +1,10 @@
+﻿@model Form
+
+<div class="container py-4">
+    <div class="alert alert-success shadow-sm" role="alert">
+        <h1 class="alert-heading">Confirmation</h1>
+        <p class="mb-0"><strong>@Model.Title</strong> was successfully added.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="MovieForm">Add Another Movie</a>
+    <a class="btn btn-outline-secondary ms-2" asp-action="Index">Back to Home</a>
+</div>
