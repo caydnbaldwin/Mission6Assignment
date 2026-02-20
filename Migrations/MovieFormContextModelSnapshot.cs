@@ -16,31 +16,77 @@ namespace Mission6Assignment.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.2");
 
-            modelBuilder.Entity("Mission6Assignment.Models.Form", b =>
+            modelBuilder.Entity("Mission6Assignment.Models.Category", b =>
                 {
-                    b.Property<int>("MovieID")
+                    b.Property<int>("CategoryId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Category1")
+                    b.Property<string>("CategoryName")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Category2")
-                        .HasColumnType("TEXT");
+                    b.HasKey("CategoryId");
 
-                    b.Property<string>("DirectorFirstName1")
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            CategoryId = 1,
+                            CategoryName = "Miscellaneous"
+                        },
+                        new
+                        {
+                            CategoryId = 2,
+                            CategoryName = "Drama"
+                        },
+                        new
+                        {
+                            CategoryId = 3,
+                            CategoryName = "Television"
+                        },
+                        new
+                        {
+                            CategoryId = 4,
+                            CategoryName = "Horror/Suspense"
+                        },
+                        new
+                        {
+                            CategoryId = 5,
+                            CategoryName = "Comedy"
+                        },
+                        new
+                        {
+                            CategoryId = 6,
+                            CategoryName = "Family"
+                        },
+                        new
+                        {
+                            CategoryId = 7,
+                            CategoryName = "Action/Adventure"
+                        },
+                        new
+                        {
+                            CategoryId = 8,
+                            CategoryName = "VHS"
+                        });
+                });
+
+            modelBuilder.Entity("Mission6Assignment.Models.Movie", b =>
+                {
+                    b.Property<int>("MovieId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("CopiedToPlex")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Director")
                         .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("DirectorFirstName2")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("DirectorLastName1")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("DirectorLastName2")
                         .HasColumnType("TEXT");
 
                     b.Property<bool?>("Edited")
@@ -56,19 +102,4656 @@ namespace Mission6Assignment.Migrations
                     b.Property<string>("Rating")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("ReleaseYear")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("StartYear")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.HasKey("MovieID");
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
 
-                    b.ToTable("Forms");
+                    b.HasKey("MovieId");
+
+                    b.ToTable("Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            MovieId = 1,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Alan Seawright",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "29",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Danny Boyle",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "127 Hours",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Surnow, Robert Cochran",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "24 (Season 1)",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 4,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Surnow, Robert Cochran",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "24 (Season 2)",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 5,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Surnow, Robert Cochran",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "24 (Season 3)",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 6,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Danny Boyle",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "28 Days Later",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 7,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Alan Seawright",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "29: Day 2",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 8,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "39 Steps",
+                            Year = 1935
+                        },
+                        new
+                        {
+                            MovieId = 9,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Charles Barton",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Abbott and Costello Meet Frankenstein",
+                            Year = 1948
+                        },
+                        new
+                        {
+                            MovieId = 10,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Robert Fuest",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Abominable Dr. Phibes, The",
+                            Year = 1971
+                        },
+                        new
+                        {
+                            MovieId = 11,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Richard Curtis",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "About Time",
+                            Year = 2013
+                        },
+                        new
+                        {
+                            MovieId = 12,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Tom Shadyac",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ace Ventura: Pet Detective",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 13,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Carlton Cuse, Jeffrey Boam",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Adventures of Brisco County, Jr.: The Complete Series, The",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 14,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Clyde Geronimi, Jack Kinney, James Algar",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Adventures of Ichabod and Mr. Toad, The",
+                            Year = 1949
+                        },
+                        new
+                        {
+                            MovieId = 15,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Ron Clements, John Musker",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Aladdin",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 16,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jean-Pierre Jeunet",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Amélie",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 17,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Don Bluth",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "An American Tail",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 18,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Phil Nibbelink, Simon Wells",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "An American Tail: Fievel Goes West",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 19,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Adam McKay",
+                            Edited = true,
+                            Rating = "PG-13",
+                            Title = "Anchorman: The Legend of Ron Burgundy",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 20,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Victor Heerman",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "G",
+                            Title = "Animal Crackers",
+                            Year = 1930
+                        },
+                        new
+                        {
+                            MovieId = 21,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Huston",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Annie",
+                            Year = 1982
+                        },
+                        new
+                        {
+                            MovieId = 22,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Mitchell Hurwitz",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Arrested Development (Season 1)",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 23,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Mitchell Hurwitz",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Arrested Development (Season 2)",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 24,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Mitchell Hurwitz",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Arrested Development (Season 3)",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 25,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Michael Dante DiMartino, Bryan Konietzko",
+                            Edited = false,
+                            Rating = "TV-Y7",
+                            Title = "Avatar: The Last Airbender (Book 1)",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 26,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Michael Dante DiMartino, Bryan Konietzko",
+                            Edited = false,
+                            Rating = "TV-Y7",
+                            Title = "Avatar: The Last Airbender (Book 2)",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 27,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Michael Dante DiMartino, Bryan Konietzko",
+                            Edited = false,
+                            Rating = "TV-Y7",
+                            Title = "Avatar: The Last Airbender (Book 3)",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 28,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joss Whedon",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Avengers, The",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 29,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Robert Zemeckis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Back to the Future",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 30,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Robert Zemeckis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Back to the Future Part II",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 31,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Robert Zemeckis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Back to the Future Part III",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 32,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Gene Saks",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Barefoot in the Park",
+                            Year = 1967
+                        },
+                        new
+                        {
+                            MovieId = 33,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Tim Hamilton",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Barenaked Ladies - Barelaked Nadies",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 34,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Batman",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 35,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joel Schumacher",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Batman & Robin",
+                            Year = 1997
+                        },
+                        new
+                        {
+                            MovieId = 36,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Christopher Nolan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Batman Begins",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 37,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joel Schumacher",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Batman Forever",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 38,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Batman Returns",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 39,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kirk Wise, Gary Trousdale",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Beauty and the Beast",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 40,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Beetlejuice",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 41,
+                            CategoryId = 1,
+                            CopiedToPlex = true,
+                            Director = "Neena & Veena",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Bellydance Core Conditioning",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 42,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Christopher Guest",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Best In Show",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 43,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Scott S. Anderson",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Best Two Years, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 44,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Savage Steve Holland",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Better Off Dead",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 45,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Penny Marshall",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Big",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 46,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Big Fish",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 47,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Peter Hewitt",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Bill & Ted's Bogus Journey",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 48,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Stephen Herek",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Bill & Ted's Excellent Adventure",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 49,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Blackmail",
+                            Year = 1929
+                        },
+                        new
+                        {
+                            MovieId = 50,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Eduardo Sánchez, Daniel Myrick",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Blair Witch Project, The",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 51,
+                            CategoryId = 1,
+                            CopiedToPlex = true,
+                            Director = "Matt Goldman, Phil Stanton, Chris Wink",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Blue Man Group - The Complex Rock Tour Live",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 52,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Troy Duffy",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Boondock Saints, The",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 53,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Mel Gibson",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Braveheart",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 54,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Brenkus",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Brian Regan: I Walked on the Moon",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 55,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "James Whale",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Bride of Frankenstein, The",
+                            Year = 1935
+                        },
+                        new
+                        {
+                            MovieId = 56,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Paul Feig",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Bridesmaids",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 57,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Tom Shadyac",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Bruce Almighty",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 58,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Fran Rubel Kuzui",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Buffy the Vampire Slayer",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 59,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Buster Keaton",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Buster Keaton Collection",
+                            Year = 1920
+                        },
+                        new
+                        {
+                            MovieId = 60,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Drew Goddard",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Cabin in the Woods",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 61,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Lasseter",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Cars",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 62,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Euralis Weekes",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Cartoon Lagoon",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 63,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Michael Curtiz",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Casablanca",
+                            Year = 1942
+                        },
+                        new
+                        {
+                            MovieId = 64,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Peter Medak",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Changeling, The",
+                            Year = 1980
+                        },
+                        new
+                        {
+                            MovieId = 65,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Charlie and the Chocolate Factory",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 66,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Shawn Levy",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Cheaper By The Dozen",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 67,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Josh Trank",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Chronicle",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 68,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Clyde Geronimi, Wilfred Jackson, Hamilton Luske",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Cinderella",
+                            Year = 1950
+                        },
+                        new
+                        {
+                            MovieId = 69,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kenneth Branagh",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Cinderella",
+                            Year = 2015
+                        },
+                        new
+                        {
+                            MovieId = 70,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Mark Rosman",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Cinderella Story, A",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 71,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Chris Miller, Phil Lord",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Cloudy with a Chance of Meatballs",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 72,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jonathan Lynn",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Clue",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 73,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Joseph Santley, Robert Florey",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "G",
+                            Title = "Cocoanuts, The",
+                            Year = 1929
+                        },
+                        new
+                        {
+                            MovieId = 74,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 1)",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 75,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 2)",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 76,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 3)",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 77,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 4)",
+                            Year = 2013
+                        },
+                        new
+                        {
+                            MovieId = 78,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 5)",
+                            Year = 2014
+                        },
+                        new
+                        {
+                            MovieId = 79,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Dan Harmon",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Community (Season 6)",
+                            Year = 2015
+                        },
+                        new
+                        {
+                            MovieId = 80,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Gunnar Peterson",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Core Secrets: 25 Minute Full Body Workout / Accelerated Core Training",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 81,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Kevin Reynolds",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Count of Monte Cristo, The",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 82,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Jack Arnold",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Creature from the Black Lagoon",
+                            Year = 1954
+                        },
+                        new
+                        {
+                            MovieId = 83,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Ellen Barrett",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Crunch - Pick Your Spot Pilates",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 84,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Christopher Nolan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Dark Knight Rises, The",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 85,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Christopher Nolan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Dark Knight, The",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 86,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Zack Snyder",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Dawn of the Dead",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 87,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Francis Ford Coppola",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Dementia 13",
+                            Year = 1963
+                        },
+                        new
+                        {
+                            MovieId = 88,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Martin Scorsese",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Departed, The",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 89,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Pierre Coffin, Chris Renaud",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Despicable Me",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 90,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "John Erick Dowdle",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Devil",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 91,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "John McTiernan",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Die Hard",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 92,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Neill Blomkamp",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "District 9",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 93,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Stanley Kubrick",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+                            Year = 1964
+                        },
+                        new
+                        {
+                            MovieId = 94,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Tod Browning, Karl Freund",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Dracula",
+                            Year = 1931
+                        },
+                        new
+                        {
+                            MovieId = 95,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Howard Zieff",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Dream Team, The",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 96,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Leo McCarey",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "G",
+                            Title = "Duck Soup",
+                            Year = 1933
+                        },
+                        new
+                        {
+                            MovieId = 97,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "The Farrelly Brothers",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Dumb & Dumber",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 98,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Mark Dindal",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Emperor’s New Groove, The",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 99,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kevin Lima",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Enchanted",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 100,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John R. Cherry III",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Ernest Goes to Camp",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 101,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John R. Cherry III",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Ernest Goes to Jail",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 102,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John R. Cherry III",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Ernest Scared Stupid",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 103,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Michel Gondry",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Eternal Sunshine of the Spotless Mind",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 104,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Ron Howard",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Far and Away",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 105,
+                            CategoryId = 1,
+                            CopiedToPlex = true,
+                            Director = "Kreg Peeler",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Faux Paw Adventures in the Internet",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 106,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Hughes",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ferris Bueller’s Day Off",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 107,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Andrew Currie",
+                            Edited = false,
+                            Rating = "R",
+                            Title = "Fido",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 108,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Andrew Stanton",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Finding Nemo",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 109,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Marc Forster",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Finding Neverland",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 110,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joss Whedon",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Firefly: The Complete Series",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 111,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Michael Ritchie",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Fletch",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 112,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Michael Ritchie",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Fletch Lives",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 113,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Arthur Rankin & Jules Bass",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Flight of Dragons, The",
+                            Year = 1982
+                        },
+                        new
+                        {
+                            MovieId = 114,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "James Whale",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Frankenstein",
+                            Year = 1931
+                        },
+                        new
+                        {
+                            MovieId = 115,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Roy William Neill",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Frankenstein Meets the Wolf Man",
+                            Year = 1943
+                        },
+                        new
+                        {
+                            MovieId = 116,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Phil Roman",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "TV-G",
+                            Title = "Garfield's Halloween Adventure",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 117,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Buster Keaton",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "General, The",
+                            Year = 1927
+                        },
+                        new
+                        {
+                            MovieId = 118,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Ivan Reitman",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Ghostbusters",
+                            Year = 1984
+                        },
+                        new
+                        {
+                            MovieId = 119,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Victor Fleming",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Gone with the Wind",
+                            Year = 1939
+                        },
+                        new
+                        {
+                            MovieId = 120,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kevin Lima",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Goofy Movie, A",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 121,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Richard Donner",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Goonies, The",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 122,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Jim Henson",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Great Muppet Caper, The",
+                            Year = 1981
+                        },
+                        new
+                        {
+                            MovieId = 123,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Michael Gracey",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Greatest Showman, The",
+                            Year = 2017
+                        },
+                        new
+                        {
+                            MovieId = 124,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Frank Darabont",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Green Mile, The",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 125,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joe Dante",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Gremlins",
+                            Year = 1984
+                        },
+                        new
+                        {
+                            MovieId = 126,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joe Dante",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Gremlins 2: The New Batch",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 127,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Harold Ramis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Groundhog Day",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 128,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Takashi Shimizu",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Grudge, The",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 129,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Chris Columbus",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Harry Potter and the Chamber of Secrets",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 130,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "David Yates",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Harry Potter and the Deathly Hallows – Part 1",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 131,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "David Yates",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Harry Potter and the Deathly Hallows – Part 2",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 132,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Mike Newell",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Harry Potter and the Goblet of Fire",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 133,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "David Yates",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Harry Potter and the Half-Blood Prince",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 134,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "David Yates",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Harry Potter and the Order of the Phoenix",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 135,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Alfonso Cuarón",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Harry Potter and the Prisoner of Azkaban",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 136,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Chris Columbus",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Harry Potter and the Sorcerer's Stone",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 137,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Gene Wilder",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Haunted Honeymoon",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 138,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Robert Wise",
+                            Edited = false,
+                            Notes = "/Amazon Prime",
+                            Rating = "NR",
+                            Title = "Haunting, The",
+                            Year = 1963
+                        },
+                        new
+                        {
+                            MovieId = 139,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Laetitia Colombani",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "He Loves Me... He Loves Me Not",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 140,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Ron Underwood",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Heart and Souls",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 141,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Robert Taylor",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Heidi's Song",
+                            Year = 1982
+                        },
+                        new
+                        {
+                            MovieId = 142,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kenny Ortega",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "High School Musical",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 143,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Andy Tennant",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Hitch",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 144,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Chris Columbus",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Home Alone",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 145,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Joe Johnston",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Honey, I Shrunk the Kids",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 146,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Hook",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 147,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Norman Z. McLeod",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "G",
+                            Title = "Horse Feathers",
+                            Year = 1932
+                        },
+                        new
+                        {
+                            MovieId = 148,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Edgar Wright",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Hot Fuzz",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 149,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jim Abrahams",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Hot Shots!",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 150,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jim Abrahams",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Hot Shots! Part Deux",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 151,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "William Castle",
+                            Edited = false,
+                            Notes = "Rifftrax",
+                            Rating = "NR",
+                            Title = "House on Haunted Hill",
+                            Year = 1959
+                        },
+                        new
+                        {
+                            MovieId = 152,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "David Swift",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "How to Succeed in Business Without Really Trying",
+                            Year = 1967
+                        },
+                        new
+                        {
+                            MovieId = 153,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joel Coen, Ethan Coen",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Hudsucker Proxy, The",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 154,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Hamburg",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "I Love You, Man",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 155,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "James Mangold",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Identity",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 156,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Buster Keaton, Robert Z. Leonard",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "In the Good Old Summertime",
+                            Year = 1949
+                        },
+                        new
+                        {
+                            MovieId = 157,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Christopher Nolan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Inception",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 158,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Louis Leterrier",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Incredible Hulk, The",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 159,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Brad Bird",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Incredibles, The",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 160,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Roland Emmerich",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Independence Day",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 161,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Indiana Jones and the Last Crusade",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 162,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Indiana Jones and the Raiders of the Lost Ark",
+                            Year = 1981
+                        },
+                        new
+                        {
+                            MovieId = 163,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Indiana Jones and the Temple of Doom",
+                            Year = 1984
+                        },
+                        new
+                        {
+                            MovieId = 164,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joe Dante",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Innerspace",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 165,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Tobe Hooper",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Invaders From Mars",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 166,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "James Whale",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Invisible Man, The",
+                            Year = 1933
+                        },
+                        new
+                        {
+                            MovieId = 167,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Jon Favreau",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Iron Man",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 168,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Frank Capra",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "It's a Wonderful Life",
+                            Year = 1946
+                        },
+                        new
+                        {
+                            MovieId = 169,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "F. Gary Gray",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Italian Job, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 170,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Jaws",
+                            Year = 1975
+                        },
+                        new
+                        {
+                            MovieId = 171,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Harry Elfont, Deborah Kaplan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Josie and the Pussycats",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 172,
+                            CategoryId = 8,
+                            CopiedToPlex = false,
+                            Director = "John Dahl",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Joy Ride",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 173,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Joe Johnston",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Jumanji",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 174,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Juno & The Paycock",
+                            Year = 1930
+                        },
+                        new
+                        {
+                            MovieId = 175,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Steven Spielberg",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Jurassic Park",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 176,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Matthew Vaughn",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Kick-@$$",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 177,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Charlie Chaplin",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Kid, The",
+                            Year = 1921
+                        },
+                        new
+                        {
+                            MovieId = 178,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Seth Gordon",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "King of Kong: A Fistful of Quarters, The",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 179,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Stephen Chow",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Kung Fu Hustle",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 180,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Steve Oedekerk",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Kung Pow! Enter the Fist",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 181,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Damien Chazelle",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "La La Land",
+                            Year = 2016
+                        },
+                        new
+                        {
+                            MovieId = 182,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Jim Henson",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Labyrinth",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 183,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Jay Russell",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ladder 49",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 184,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Frank Laloggia",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Lady in White",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 185,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Lady Vanishes, The",
+                            Year = 1938
+                        },
+                        new
+                        {
+                            MovieId = 186,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Richard Donner",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ladyhawke",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 187,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Craig Gillespie",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Lars and the Real Girl",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 188,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Roy Allen Smith",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Leap Frog: Letter Factory",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 189,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Eric Summer, Éric Warin",
+                            Edited = false,
+                            Notes = "YouTube Movies",
+                            Rating = "PG",
+                            Title = "Leap!",
+                            Year = 2016
+                        },
+                        new
+                        {
+                            MovieId = 190,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "John M. Stahl",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Leave Her to Heaven",
+                            Year = 1945
+                        },
+                        new
+                        {
+                            MovieId = 191,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Chris Miller, Phil Lord",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Lego Movie, The",
+                            Year = 2014
+                        },
+                        new
+                        {
+                            MovieId = 192,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Billie August",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Les Misérables",
+                            Year = 1998
+                        },
+                        new
+                        {
+                            MovieId = 193,
+                            CategoryId = 1,
+                            CopiedToPlex = true,
+                            Director = "Gavin Taylor, Paul Kafno",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Les Miserables the Musical That Swept the World in Concert: The Dream Cast",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 194,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Rob Minkoff, Roger Allers",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Lion King, The",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 195,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Ron Clements, John Musker",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Little Mermaid, The",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 196,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Jonathan Dayton, Valerie Faris",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Little Miss Sunshine",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 197,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Frank Oz",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "PG-13",
+                            Title = "Little Shop of Horrors",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 198,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Doug Liman",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Live Die Repeat: Edge of Tomorrow",
+                            Year = 2014
+                        },
+                        new
+                        {
+                            MovieId = 199,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Jim Fall",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Lizzie McGuire Movie, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 200,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Guy Ritchie",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Lock, Stock and Two Smoking Barrels",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 201,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Lodger",
+                            Year = 1927
+                        },
+                        new
+                        {
+                            MovieId = 202,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Peter Jackson",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Lord of the Rings: The Fellowship of the Ring",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 203,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Peter Jackson",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Lord of the Rings: The Return of the King, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 204,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Peter Jackson",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Lord of the Rings: The Two Towers, The",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 205,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Richard Curtis",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Love Actually",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 206,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Paul McGuigan",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Lucky Number Slevin",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 207,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Jules Bass",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "NR",
+                            Title = "Mad Monster Party",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 208,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Linwood Boomer",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Malcolm in the Middle (Season 1)",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 209,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Man Who Knew Too Much, The",
+                            Year = 1934
+                        },
+                        new
+                        {
+                            MovieId = 210,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "David Frankel",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Marley & Me",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 211,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Martin Campbell",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mask of Zorro, The",
+                            Year = 1998
+                        },
+                        new
+                        {
+                            MovieId = 212,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Chuck Russell",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mask, The",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 213,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Roger Corman",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Masque of the Red Death, The",
+                            Year = 1964
+                        },
+                        new
+                        {
+                            MovieId = 214,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Richard Shepard",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Matador, The",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 215,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Danny DeVito",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Matilda",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 216,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "The Wachowski Brothers",
+                            Edited = false,
+                            Rating = "R",
+                            Title = "Matrix, The",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 217,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Richard Donner",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Maverick",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 218,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Christopher Nolan",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Memento",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 219,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Barry Sonnenfeld",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Men in Black",
+                            Year = 1997
+                        },
+                        new
+                        {
+                            MovieId = 220,
+                            CategoryId = 2,
+                            CopiedToPlex = false,
+                            Director = "Fritz Lang",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "UR",
+                            Title = "Metropolis",
+                            Year = 1927
+                        },
+                        new
+                        {
+                            MovieId = 221,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Christopher Guest",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mighty Wind, A",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 222,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Danny Boyle",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Millions",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 223,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Brian De Palma",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mission: Impossible",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 224,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "John Woo",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mission: Impossible II",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 225,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "J.J. Abrams ",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mission: Impossible III",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 226,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Ron Clements, John Musker",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Moana",
+                            Year = 2016
+                        },
+                        new
+                        {
+                            MovieId = 227,
+                            CategoryId = 5,
+                            CopiedToPlex = false,
+                            Director = "Norman Z. McLeod",
+                            Edited = false,
+                            Notes = "Blu-ray",
+                            Rating = "G",
+                            Title = "Monkey Business",
+                            Year = 1931
+                        },
+                        new
+                        {
+                            MovieId = 228,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Gil Kenan",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Monster House",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 229,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Fred Dekker",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Monster Squad, The",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 230,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Pete Docter, Lee Unkrich, David Silverman",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Monsters, Inc.",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 231,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Terry Gilliam, Terry Jones",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Monty Python and the Holy Grail",
+                            Year = 1975
+                        },
+                        new
+                        {
+                            MovieId = 232,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Mark Pellington",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mothman Prophecies, The",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 233,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Baz Luhrmann",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Moulin Rouge!",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 234,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Doug Liman",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mr. & Mrs. Smith",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 235,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kieth Merrill",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Mr. Krueger’s Christmas",
+                            Year = 1980
+                        },
+                        new
+                        {
+                            MovieId = 236,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Mark Waters",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Mr. Popper's Penguins",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 237,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Chris Columbus",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mrs. Doubtfire",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 238,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Karl Freund",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Mummy, The",
+                            Year = 1932
+                        },
+                        new
+                        {
+                            MovieId = 239,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "James Frawley",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Muppet Movie, The",
+                            Year = 1979
+                        },
+                        new
+                        {
+                            MovieId = 240,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "James Bobin",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Muppets, The",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 241,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joel Zwick",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "My Big Fat Greek Wedding",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 242,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Jayson Thiessen",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "My Little Pony: Equestria Girls",
+                            Year = 2013
+                        },
+                        new
+                        {
+                            MovieId = 243,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Kinka Usher",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mystery Men",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 244,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000 Collection, Volume 1, The",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 245,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000 Collection, Volume 2, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 246,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000 Collection, Volume 4, The",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 247,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000 Collection, Volume 5, The",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 248,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000 Collection, Volume 8, The",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 249,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: 20th Anniversary Edition",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 250,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: Eegah!",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 251,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: Escape 2000",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 252,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: Mitchell",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 253,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: Samson vs. Vampire Women",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 254,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: The Essentials",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 255,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jim Mallon",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Mystery Science Theater 3000: The Movie",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 256,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Joel Hodgson",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Mystery Science Theater 3000: Wild World of Batwoman",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 257,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "David Zucker",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Naked Gun 2½: The Smell of Fear, The",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 258,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "David Zucker",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Naked Gun: From the Files of Police Squad!, The",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 259,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jared Hess",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Napoleon Dynamite",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 260,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Gene Quintano",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "National Lampoon’s Loaded Weapon 1",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 261,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Wolfgang Petersen",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "NeverEnding Story, The",
+                            Year = 1984
+                        },
+                        new
+                        {
+                            MovieId = 262,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Kenny Ortega",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Newsies",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 263,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "George A. Romero",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Night of the Living Dead",
+                            Year = 1968
+                        },
+                        new
+                        {
+                            MovieId = 264,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Henry Selick",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Nightmare Before Christmas, The",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 265,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "F. W. Murnau",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Nosferatu",
+                            Year = 1922
+                        },
+                        new
+                        {
+                            MovieId = 266,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Steven Soderbergh",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ocean's Eleven",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 267,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Issac Goeckeritz",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Ogden: Junction City of the West",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 268,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Phillip Borsos",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "One Magic Christmas",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 269,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Anthony Stacchi, Roger Allers, Jill Culton",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Open Season",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 270,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Donald Petrie",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Opportunity Knocks",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 271,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Landis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Oscar",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 272,
+                            CategoryId = 1,
+                            CopiedToPlex = true,
+                            Director = "Trent Halvorsen",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Pet Shop",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 273,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Hamilton Luske, Clyde Geronimi, Wilfred Jackson",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Peter Pan",
+                            Year = 1953
+                        },
+                        new
+                        {
+                            MovieId = 274,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Joel Schumacher",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Phantom of the Opera, The",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 275,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Lon Chaney, Sr., Edward Sedgwick, Rupert Julian, Ernst Laemmle",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Phantom of the Opera, The",
+                            Year = 1925
+                        },
+                        new
+                        {
+                            MovieId = 276,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joel Schumacher",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Phone Booth",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 277,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Robert Sledge",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Pink Panther and Friends Classic Cartoon Collection, Vol. 5: The Ant and the Aardvark, The",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 278,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Gore Verbinski",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Pirates of the Caribbean: The Curse of the Black Pearl",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 279,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Ed Wood",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Plan 9 from Outer Space",
+                            Year = 1959
+                        },
+                        new
+                        {
+                            MovieId = 280,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Hughes",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Planes, Trains and Automobiles",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 281,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Jim Abrahams, David Zucker, Jerry Zucker",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Police Squad! The Complete Series",
+                            Year = 1982
+                        },
+                        new
+                        {
+                            MovieId = 282,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "David Swift",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Pollyanna",
+                            Year = 1960
+                        },
+                        new
+                        {
+                            MovieId = 283,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "John G. Avildsen",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Power of One, The",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 284,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "T.C. Christensen, Gary Cook",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Praise to the Man",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 285,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "John McTiernan",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Predator",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 286,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Roger Corman",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Premature Burial, The",
+                            Year = 1962
+                        },
+                        new
+                        {
+                            MovieId = 287,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Joe Wright",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Pride and Prejudice",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 288,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Rob Reiner",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Princess Bride, The",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 289,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Psycho",
+                            Year = 1960
+                        },
+                        new
+                        {
+                            MovieId = 290,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Bryan Fuller",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Pushing Daisies (Season 1)",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 291,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Bryan Fuller",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Pushing Daisies (Season 2)",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 292,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joshua Brand",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Pyromaniac’s Love Story, A",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 293,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Joel Coen, Ethan Coen",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Raising Arizona",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 294,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Brad Bird, Jan Pinkava",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Ratatouille",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 295,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Rear Window",
+                            Year = 1954
+                        },
+                        new
+                        {
+                            MovieId = 296,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Paul Landres",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Return of Dracula, The",
+                            Year = 1958
+                        },
+                        new
+                        {
+                            MovieId = 297,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Rich & Strange",
+                            Year = 1931
+                        },
+                        new
+                        {
+                            MovieId = 298,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Ring, The",
+                            Year = 1927
+                        },
+                        new
+                        {
+                            MovieId = 299,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Gore Verbinski",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Ring, The",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 300,
+                            CategoryId = 7,
+                            CopiedToPlex = false,
+                            Director = "Kevin Reynolds",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "PG-13",
+                            Title = "Robin Hood: Prince of Thieves",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 301,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joe Johnston",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Rocketeer, The",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 302,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Jonathon Dukes",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Roswell (Season 1)",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 303,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Jonathon Dukes",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Roswell (Season 2)",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 304,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Jonathon Dukes",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Roswell (Season 3)",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 305,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Wes Anderson",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Royal Tenenbaums, The",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 306,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Sabotage",
+                            Year = 1936
+                        },
+                        new
+                        {
+                            MovieId = 307,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "David M. Evans",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Sandlot, The",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 308,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Lorne Michaels",
+                            Edited = false,
+                            Rating = "TV-14",
+                            Title = "Saturday Night Live - 25th Anniversary",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 309,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Bob Williams",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Saturday’s Warrior",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 310,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Sam Bobrick",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Saved By the Bell (Season 5)",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 311,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Sam Bobrick",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Saved by the Bell (Seasons 1 & 2)",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 312,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Sam Bobrick",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Saved by the Bell (Seasons 3 & 4) ",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 313,
+                            CategoryId = 3,
+                            CopiedToPlex = false,
+                            Director = "Don Barnhart",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "TV-PG",
+                            Title = "Saved by the Bell: Hawaiian Style",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 314,
+                            CategoryId = 3,
+                            CopiedToPlex = false,
+                            Director = "Miguel Higuera, Jeffrey Melman",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "TV-PG",
+                            Title = "Saved by the Bell: The College Years",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 315,
+                            CategoryId = 3,
+                            CopiedToPlex = false,
+                            Director = "Don Barnhart, Jeffrey Melman",
+                            Edited = false,
+                            Notes = "Amazon Prime",
+                            Rating = "TV-PG",
+                            Title = "Saved by the Bell: Wedding in Las Vegas",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 316,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "James Wan",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Saw",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 317,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Cameron Crowe",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Say Anything",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 318,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Richard Linklater",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "School of Rock",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 319,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "Charles A. Nichols",
+                            Edited = false,
+                            Rating = "TV-Y7",
+                            Title = "Scooby-Doo! Dynomutt Hour, The",
+                            Year = 1976
+                        },
+                        new
+                        {
+                            MovieId = 320,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Secret Agent",
+                            Year = 1936
+                        },
+                        new
+                        {
+                            MovieId = 321,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Peter Chelsom",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Serendipity",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 322,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Joss Whedon",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Serenity",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 323,
+                            CategoryId = 1,
+                            CopiedToPlex = false,
+                            Director = "Unknown",
+                            Edited = false,
+                            Rating = "NR",
+                            Title = "Seven Days Seven Workouts",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 324,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Edgar Wright",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Shaun of the Dead",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 325,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Frank Darabont",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Shawshank Redemption, The",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 326,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Jean Yarbrough",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "She-Wolf of London",
+                            Year = 1946
+                        },
+                        new
+                        {
+                            MovieId = 327,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Ernst Lubitsch",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Shop Around the Corner, The",
+                            Year = 1940
+                        },
+                        new
+                        {
+                            MovieId = 328,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Andrew Adamson, Vicky Jenson",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Shrek",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 329,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Andrew Adamson, Kelly Asbury, Conrad Vernon",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Shrek 2",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 330,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "M. Night Shyamalan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Signs",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 331,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "David O. Russell",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Silver Linings Playbook",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 332,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "M. Night Shyamalan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Sixth Sense, The",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 333,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Clyde Geronimi",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Sleeping Beauty",
+                            Year = 1959
+                        },
+                        new
+                        {
+                            MovieId = 334,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Peter Howitt",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Sliding Doors",
+                            Year = 1998
+                        },
+                        new
+                        {
+                            MovieId = 335,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Danny Boyle",
+                            Edited = false,
+                            Rating = "R",
+                            Title = "Slumdog Millionaire",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 336,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Guy Ritchie",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Snatch",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 337,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Phil Alden Robinson",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Sneakers",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 338,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Larry Morey, Wilfred Jackson, Ben Sharpsteen, Perce Pearce, David Hand, William Cottrell",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Snow White and the Seven Dwarfs",
+                            Year = 1938
+                        },
+                        new
+                        {
+                            MovieId = 339,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Thomas Schlamme",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "So I Married An Axe Murderer",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 340,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Harve Foster, Wilfred Jackson",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Song of the South",
+                            Year = 1946
+                        },
+                        new
+                        {
+                            MovieId = 341,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Robert Wise",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Sound of Music, The",
+                            Year = 1965
+                        },
+                        new
+                        {
+                            MovieId = 342,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Sam Raimi",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Spider-Man",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 343,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Sam Raimi",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Spider-Man 2",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 344,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Peter Ramsey, Bob Persichetti, Rodney Rothman",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Spider-Man: Into the Spider-Verse",
+                            Year = 2018
+                        },
+                        new
+                        {
+                            MovieId = 345,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Landis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Spies Like Us",
+                            Year = 1985
+                        },
+                        new
+                        {
+                            MovieId = 346,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "George Lucas",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Star Wars Episode I: The Phantom Menace",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 347,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "George Lucas",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Star Wars Episode II: Attack of the Clones",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 348,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "George Lucas",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Star Wars Episode III: Revenge of the Sith",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 349,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "George Lucas",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Star Wars Episode IV: A New Hope",
+                            Year = 1977
+                        },
+                        new
+                        {
+                            MovieId = 350,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = " Irvin Kershner",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Star Wars Episode V: The Empire Strikes Back",
+                            Year = 1980
+                        },
+                        new
+                        {
+                            MovieId = 351,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Richard Marquand",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Star Wars Episode VI: Return of the Jedi",
+                            Year = 1983
+                        },
+                        new
+                        {
+                            MovieId = 352,
+                            CategoryId = 7,
+                            CopiedToPlex = false,
+                            Director = "Roland Emmerich",
+                            Edited = false,
+                            Notes = "YouTube Movies",
+                            Rating = "PG-13",
+                            Title = "Stargate",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 353,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Buster Keaton",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Steamboat Bill, Jr.",
+                            Year = 1928
+                        },
+                        new
+                        {
+                            MovieId = 354,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Michael Laughlin",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Strange Invaders",
+                            Year = 1983
+                        },
+                        new
+                        {
+                            MovieId = 355,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Marc Forster",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Stranger than Fiction",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 356,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Richard Lester",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Superman II",
+                            Year = 1980
+                        },
+                        new
+                        {
+                            MovieId = 357,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Richard Lester",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Superman III",
+                            Year = 1983
+                        },
+                        new
+                        {
+                            MovieId = 358,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Sidney J. Furie",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Superman IV: The Quest for Peace",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 359,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Richard Donner",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Superman: The Movie",
+                            Year = 1978
+                        },
+                        new
+                        {
+                            MovieId = 360,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Morgan Spurlock",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Supersize Me",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 361,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Burt Kennedy",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Support Your Local Gunfighter",
+                            Year = 1971
+                        },
+                        new
+                        {
+                            MovieId = 362,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Burt Kennedy",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Support Your Local Sheriff",
+                            Year = 1969
+                        },
+                        new
+                        {
+                            MovieId = 363,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Tim Burton",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Sweeney Todd: The Demon Barber of Fleet Street",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 364,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Andy Tennant",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Sweet Home Alabama",
+                            Year = 2002
+                        },
+                        new
+                        {
+                            MovieId = 365,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Wolfgang Reitherman",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Sword in the Stone, The",
+                            Year = 1963
+                        },
+                        new
+                        {
+                            MovieId = 366,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Trey Parker",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Team America: World Police",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 367,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Steve Barron",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Teenage Mutant Ninja Turtles",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 368,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Michael Pressman",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Teenage Mutant Ninja Turtles II: The Secret of the Ooze",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 369,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "James Cameron",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Terminator 2: Judgment Day",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 370,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Andrew Davis",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "The Fugitive",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 371,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "John Linnell, John Flansburgh",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "They Might Be Giants: Here Comes Science",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 372,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Linnell, John Flansburgh",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "They Might Be Giants: Here Comes the 123s",
+                            Year = 2008
+                        },
+                        new
+                        {
+                            MovieId = 373,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Linnell, John Flansburgh",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "They Might Be Giants: Here Comes the ABCs",
+                            Year = 2005
+                        },
+                        new
+                        {
+                            MovieId = 374,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Christian Nyby, Howard Hawks",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Thing from Another World, The",
+                            Year = 1951
+                        },
+                        new
+                        {
+                            MovieId = 375,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "John Landis",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Three Amigos",
+                            Year = 1986
+                        },
+                        new
+                        {
+                            MovieId = 376,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Mack Sennett",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Tillie’s Punctured Romance",
+                            Year = 1914
+                        },
+                        new
+                        {
+                            MovieId = 377,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Peter Segal",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Tommy Boy",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 378,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Bert I. Gordon",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Tormented",
+                            Year = 1960
+                        },
+                        new
+                        {
+                            MovieId = 379,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Lasseter",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Toy Story",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 380,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "John Lasseter",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Toy Story 2",
+                            Year = 1999
+                        },
+                        new
+                        {
+                            MovieId = 381,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Lee Unkrich",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Toy Story 3",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 382,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Joel Coen, Ethan Coen",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "True Grit",
+                            Year = 2010
+                        },
+                        new
+                        {
+                            MovieId = 383,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Peter Weir",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Truman Show, The",
+                            Year = 1998
+                        },
+                        new
+                        {
+                            MovieId = 384,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Jay Levey",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "UHF",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 385,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "M. Night Shyamalan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Unbreakable",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 386,
+                            CategoryId = 2,
+                            CopiedToPlex = true,
+                            Director = "Clint Eastwood",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Unforgiven",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 387,
+                            CategoryId = 8,
+                            CopiedToPlex = true,
+                            Director = "Brian De Palma",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Untouchables",
+                            Year = 1987
+                        },
+                        new
+                        {
+                            MovieId = 388,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Nimród Antal",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Vacancy",
+                            Year = 2007
+                        },
+                        new
+                        {
+                            MovieId = 389,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Paul Landres",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Vampire, The",
+                            Year = 1957
+                        },
+                        new
+                        {
+                            MovieId = 390,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "M. Night Shyamalan",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Village, The",
+                            Year = 2004
+                        },
+                        new
+                        {
+                            MovieId = 391,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Christopher Guest",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Waiting For Guffman",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 392,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Kirk Jones",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Waking Ned Devine",
+                            Year = 1998
+                        },
+                        new
+                        {
+                            MovieId = 393,
+                            CategoryId = 4,
+                            CopiedToPlex = false,
+                            Director = "Byron Haskin",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "War of the Worlds, The",
+                            Year = 1953
+                        },
+                        new
+                        {
+                            MovieId = 394,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Zack Snyder",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Watchmen",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 395,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Penelope Spheeris",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Wayne's World",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 396,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Cameron Crowe",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "We Bought a Zoo",
+                            Year = 2011
+                        },
+                        new
+                        {
+                            MovieId = 397,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Adam Shankman",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Wedding Planner, The",
+                            Year = 2001
+                        },
+                        new
+                        {
+                            MovieId = 398,
+                            CategoryId = 5,
+                            CopiedToPlex = true,
+                            Director = "Ted Kotchef",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Weekend at Bernie's",
+                            Year = 1989
+                        },
+                        new
+                        {
+                            MovieId = 399,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Stuart Armstrong Walker",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Werewolf of London",
+                            Year = 1935
+                        },
+                        new
+                        {
+                            MovieId = 400,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Dennie Gordon",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "What a Girl Wants",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 401,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Curtis Harrington",
+                            Edited = false,
+                            Rating = "R",
+                            Title = "What's the Matter With Helen?",
+                            Year = 1971
+                        },
+                        new
+                        {
+                            MovieId = 402,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Curtis Harrington",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "Whoever Slew Auntie Roo?",
+                            Year = 1972
+                        },
+                        new
+                        {
+                            MovieId = 403,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Mel Stuart",
+                            Edited = false,
+                            Rating = "G",
+                            Title = "Willy Wonka and the Chocolate Factory",
+                            Year = 1971
+                        },
+                        new
+                        {
+                            MovieId = 404,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 1 & 2)",
+                            Year = 1990
+                        },
+                        new
+                        {
+                            MovieId = 405,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 3)",
+                            Year = 1991
+                        },
+                        new
+                        {
+                            MovieId = 406,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 4)",
+                            Year = 1992
+                        },
+                        new
+                        {
+                            MovieId = 407,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 5)",
+                            Year = 1993
+                        },
+                        new
+                        {
+                            MovieId = 408,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 6)",
+                            Year = 1994
+                        },
+                        new
+                        {
+                            MovieId = 409,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 7)",
+                            Year = 1995
+                        },
+                        new
+                        {
+                            MovieId = 410,
+                            CategoryId = 3,
+                            CopiedToPlex = true,
+                            Director = "David Angell, Peter Casey, David Lee",
+                            Edited = false,
+                            Rating = "TV-PG",
+                            Title = "Wings (Season 8)",
+                            Year = 1996
+                        },
+                        new
+                        {
+                            MovieId = 411,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "George Waggner",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Wolf Man, The",
+                            Year = 1941
+                        },
+                        new
+                        {
+                            MovieId = 412,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Stephen Chbosky",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Wonder",
+                            Year = 2017
+                        },
+                        new
+                        {
+                            MovieId = 413,
+                            CategoryId = 6,
+                            CopiedToPlex = false,
+                            Director = "Rich Moore",
+                            Edited = false,
+                            Notes = "YouTube Movies",
+                            Rating = "PG",
+                            Title = "Wreck-It Ralph",
+                            Year = 2012
+                        },
+                        new
+                        {
+                            MovieId = 414,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Bryan Singer",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "X-Men",
+                            Year = 2000
+                        },
+                        new
+                        {
+                            MovieId = 415,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Brett Ratner ",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "X-Men: The Last Stand",
+                            Year = 2006
+                        },
+                        new
+                        {
+                            MovieId = 416,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Bryan Singer",
+                            Edited = false,
+                            Rating = "PG-13",
+                            Title = "X2",
+                            Year = 2003
+                        },
+                        new
+                        {
+                            MovieId = 417,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Alfred Hitchcock",
+                            Edited = false,
+                            Rating = "UR",
+                            Title = "Young & Innocent",
+                            Year = 1937
+                        },
+                        new
+                        {
+                            MovieId = 418,
+                            CategoryId = 7,
+                            CopiedToPlex = true,
+                            Director = "Christopher Cain",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Young Guns",
+                            Year = 1988
+                        },
+                        new
+                        {
+                            MovieId = 419,
+                            CategoryId = 4,
+                            CopiedToPlex = true,
+                            Director = "Ruben Fleischer",
+                            Edited = true,
+                            Rating = "R",
+                            Title = "Zombieland",
+                            Year = 2009
+                        },
+                        new
+                        {
+                            MovieId = 420,
+                            CategoryId = 6,
+                            CopiedToPlex = true,
+                            Director = "Byron Howard, Rich Moore",
+                            Edited = false,
+                            Rating = "PG",
+                            Title = "Zootopia",
+                            Year = 2016
+                        });
                 });
 #pragma warning restore 612, 618
         }

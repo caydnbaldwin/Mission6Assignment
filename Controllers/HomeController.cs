@@ -18,6 +18,16 @@ namespace Mission6Assignment.Controllers
             return View();
         }
 
+        public IActionResult MovieList()
+        {
+            // grab all movies
+            ViewBag.Movies = _context.Movies
+                .OrderBy(movie => movie.Title)
+                .ToList();
+
+            return View();
+        }
+
         public IActionResult GetToKnowJoel()
         {
             return View();
@@ -26,16 +36,80 @@ namespace Mission6Assignment.Controllers
         [HttpGet]
         public IActionResult MovieForm()
         {
-            return View();
+            // grab all categories
+            ViewBag.Categories = _context.Categories
+                .OrderBy(category => category.CategoryName)
+                .ToList();
+
+            return View(new Movie());
         }
 
         [HttpPost]
-        public IActionResult MovieForm(Form response)
+        public IActionResult MovieForm(Movie response)
         {
-            _context.Forms.Add(response);
+            // verify valid form input
+            if (ModelState.IsValid)
+            {
+                // add form to db
+                _context.Movies.Add(response);
+                _context.SaveChanges();
+
+                return View("Confirmation", response);
+            }
+            else
+            {
+                // grab all categories
+                ViewBag.Categories = _context.Categories
+                    .OrderBy(category => category.CategoryName)
+                    .ToList();
+
+                return View(response);
+            }
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            // grab specific movie to edit
+            Movie movieToEdit = _context.Movies
+                .Single(movie => movie.MovieId == id);
+
+            // grab all categories
+            ViewBag.Categories = _context.Categories
+                .OrderBy(category => category.CategoryName)
+                .ToList();
+
+            return View("MovieForm", movieToEdit);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Movie movie)
+        {
+            // update movie in db
+            _context.Update(movie);
             _context.SaveChanges();
 
-            return View("Confirmation", response);
+            return RedirectToAction("MovieList");
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            // grab specific movie to delete
+            Movie movieToDelete = _context.Movies
+                .Single(movie => movie.MovieId == id);
+
+            return View(movieToDelete);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(Movie movie)
+        {
+            // delete movie from db
+            _context.Movies.Remove(movie);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
         }
     }
 }
